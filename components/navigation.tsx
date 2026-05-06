@@ -1,12 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Phone, Menu, X } from "lucide-react";
+import { Phone, Menu, X, UtensilsCrossed } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/lib/language-context";
 import { LanguageSwitcher } from "./language-switcher";
 
 const PHONE_NUMBER = "+905435067407";
+const MENU_URL = "https://qr-menu.simprasuite.com/vinoguz-pizzeria/2/menu/64d60a79-7aef-4bbc-8100-a3303dc47c38";
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,6 +24,7 @@ export function Navigation() {
 
   const navLinks = [
     { href: "#about", label: t.nav.about },
+    { href: MENU_URL, label: t.nav.menu, external: true },
     { href: "#gallery", label: t.nav.gallery },
     { href: "#experience", label: t.nav.experience },
     { href: "#contact", label: t.nav.contact },
@@ -51,6 +53,8 @@ export function Navigation() {
               <a
                 key={link.href}
                 href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
                 className="font-sans text-sm uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary"
               >
                 {link.label}
@@ -100,6 +104,8 @@ export function Navigation() {
             <a
               key={link.href}
               href={link.href}
+              target={link.external ? "_blank" : undefined}
+              rel={link.external ? "noopener noreferrer" : undefined}
               onClick={() => setIsOpen(false)}
               className="font-serif text-3xl font-bold text-foreground transition-colors hover:text-primary"
             >

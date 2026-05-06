@@ -1,11 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Phone } from "lucide-react";
+import { Phone, UtensilsCrossed } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/lib/language-context";
 
 const PHONE_NUMBER = "+905435067407";
+const MENU_URL = "https://qr-menu.simprasuite.com/vinoguz-pizzeria/2/menu/64d60a79-7aef-4bbc-8100-a3303dc47c38";
 
 export function Hero() {
   const { t } = useLanguage();
@@ -58,18 +59,33 @@ export function Hero() {
           {t.hero.tagline}
         </motion.p>
 
-        <motion.a
-          href={`tel:${PHONE_NUMBER}`}
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.98 }}
-          className="mt-10 inline-flex items-center gap-3 border border-primary bg-primary/10 px-8 py-4 font-sans text-sm uppercase tracking-widest text-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
+          className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
         >
-          <Phone className="h-4 w-4" />
-          {t.hero.reserveButton}
-        </motion.a>
+          <motion.a
+            href={MENU_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
+            className="inline-flex items-center gap-3 bg-primary px-8 py-4 font-sans text-sm uppercase tracking-widest text-primary-foreground transition-all duration-300 hover:bg-primary/90"
+          >
+            <UtensilsCrossed className="h-4 w-4" />
+            {t.hero.viewMenu}
+          </motion.a>
+          <motion.a
+            href={`tel:${PHONE_NUMBER}`}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
+            className="inline-flex items-center gap-3 border border-primary bg-primary/10 px-8 py-4 font-sans text-sm uppercase tracking-widest text-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
+          >
+            <Phone className="h-4 w-4" />
+            {t.hero.reserveButton}
+          </motion.a>
+        </motion.div>
 
         {/* Scroll indicator */}
         <motion.div
