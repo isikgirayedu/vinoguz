@@ -5,6 +5,7 @@ export const translations = {
     // Navigation
     nav: {
       about: "Hakkımızda",
+      menu: "Menü",
       gallery: "Galeri",
       experience: "Deneyim",
       contact: "İletişim",
@@ -16,6 +17,7 @@ export const translations = {
       subtitle: "Pizzeria İtalyan Mutfağı",
       tagline: "Geleneğin tutku ile buluştuğu, her pizzanın bir hikaye anlattığı yer",
       reserveButton: "Masa Ayırt",
+      viewMenu: "Menüyü Gör",
       scroll: "Kaydır",
     },
     // About
@@ -91,6 +93,7 @@ export const translations = {
     // Navigation
     nav: {
       about: "About",
+      menu: "Menu",
       gallery: "Gallery",
       experience: "Experience",
       contact: "Contact",
@@ -102,6 +105,7 @@ export const translations = {
       subtitle: "Pizzeria Italian Cuisine",
       tagline: "Where tradition meets passion, and every pizza tells a story",
       reserveButton: "Reserve a Table",
+      viewMenu: "View Menu",
       scroll: "Scroll",
     },
     // About
